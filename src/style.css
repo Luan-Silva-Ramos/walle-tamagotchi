@@ -1,0 +1,107 @@
+:root {
+  --fundo: #1c1a18;
+  --painel: #2b2926;
+  --metal: #8d949b;
+  --ferrugem: #b5562b;
+  --amarelo: #f2b632;
+  --verde: #6fcf7c;
+  --texto: #ece6da;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--texto);
+  background: radial-gradient(circle at 30% 0, #4a3524, var(--fundo) 60%) fixed var(--fundo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; }
+header { text-align: center; }
+h1 { margin: 0; letter-spacing: 4px; color: var(--amarelo); }
+h1 span { color: var(--verde); font-weight: 300; }
+header p, footer { color: var(--metal); margin: 4px 0 12px; }
+footer { text-align: center; font-size: .75rem; margin-top: 12px; }
+h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--amarelo); margin: 14px 0 8px; }
+
+main { display: grid; gap: 14px; max-width: 1280px; margin: auto; grid-template-columns: 1.1fr 1fr 1fr; align-items: start; }
+@media (max-width: 1050px) { main { grid-template-columns: 1fr 1fr; } .xray { grid-column: 1 / -1; } }
+@media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+
+.painel { background: var(--painel); border: 2px solid #4b4640; border-top: 6px solid var(--ferrugem); border-radius: 10px; padding: 14px; min-width: 0; }
+.status { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.status h2 { margin: 0; }
+
+button { font: inherit; color: var(--texto); background: #413d37; border: 1px solid #6a635a; border-bottom-width: 3px; border-radius: 6px; padding: 8px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--amarelo); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .4; cursor: default; }
+button[aria-pressed='true'] { background: #2f4a33; border-color: var(--verde); }
+button small { display: block; font-size: .68rem; color: #bdb5a6; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.historico { font-size: .8rem; color: var(--metal); }
+
+/* ---------- Robô: reage às variáveis definidas pelo STATE ---------- */
+#palco { --olho-inclinacao: 0deg; --palpebra: 0; --cor-olhos: var(--verde); margin: 10px 0; border-radius: 8px; background: linear-gradient(#6b4a30, #a8743f 65%, #5a432f 66%, #3a2d21); overflow: hidden; }
+#palco svg { display: block; width: 100%; height: auto; }
+#fala { margin: 8px; padding: 8px 12px; min-height: 2.6em; background: #f4efe3; color: #2b2118; border-radius: 10px; font-weight: 600; }
+
+.olho { transform-box: fill-box; transform-origin: center; transition: transform .5s; }
+.olho.esquerdo { transform: rotate(calc(var(--olho-inclinacao) * -1)); }
+.olho.direito { transform: rotate(var(--olho-inclinacao)); }
+.iris { fill: var(--cor-olhos); transition: fill .4s; }
+.visor { stroke: var(--cor-olhos); }
+.palpebra { transform-box: fill-box; transform-origin: top; transform: scaleY(var(--palpebra)); transition: transform .4s; }
+#cabeca, #corpo { transition: transform .6s; }
+
+.esteira path { fill: #34373b; stroke: #17191b; stroke-width: 7; stroke-linejoin: round; }
+.esteira circle { fill: var(--metal); stroke: #22252a; stroke-width: 4; }
+
+[data-peca] { display: none; }
+[data-peca].equipada { display: inline; animation: surgir .4s ease-out; }
+@keyframes surgir { from { opacity: 0; } }
+.hal { animation: andar 2s ease-in-out infinite alternate; }
+@keyframes andar { to { transform: translateX(-12px); } }
+
+.fumaca { opacity: 0; }
+[data-estado='operacional'] #cabeca { animation: balancar 3s ease-in-out infinite; }
+@keyframes balancar { 50% { transform: translateY(-5px); } }
+[data-estado='bateria-fraca'] #cabeca { transform: translateY(14px); }
+[data-estado='superaquecido'] #corpo { animation: tremer .15s linear infinite; }
+@keyframes tremer { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+[data-estado='superaquecido'] .fumaca circle { animation: subir 1.6s linear infinite; }
+[data-estado='superaquecido'] .fumaca circle:nth-child(2) { animation-delay: .5s; }
+[data-estado='superaquecido'] .fumaca circle:nth-child(3) { animation-delay: 1s; }
+[data-estado='superaquecido'] .fumaca { opacity: 1; }
+@keyframes subir { from { opacity: .8; } to { opacity: 0; transform: translateY(-110px); } }
+[data-estado='desligado'] svg { filter: grayscale(1) brightness(.65); }
+[data-estado='desligado'] #cabeca { transform: translateY(48px); }
+[data-estado='desligado'] .hal { animation: none; }
+
+/* ---------- Medidores ---------- */
+.medidores label { display: grid; grid-template-columns: 115px 1fr 44px; align-items: center; gap: 8px; margin: 6px 0; font-size: .85rem; }
+.trilho { height: 12px; background: #17171a; border-radius: 6px; overflow: hidden; }
+.trilho i { display: block; height: 100%; transition: width .4s; }
+.verde { background: var(--verde); }
+.ferrugem { background: var(--ferrugem); }
+.amarelo { background: var(--amarelo); }
+output { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Raio-X ---------- */
+#legenda { display: flex; flex-wrap: wrap; gap: 5px; padding: 0; list-style: none; }
+#legenda li { font-size: .68rem; padding: 3px 7px; border: 1px solid var(--cor); border-radius: 4px; color: var(--cor); }
+#legenda li.ativo { animation: piscar 1.4s ease-out; }
+@keyframes piscar { 0%, 40% { background: var(--cor); color: #111; box-shadow: 0 0 10px var(--cor); } }
+[data-padrao='SINGLETON'] { --cor: #ff8fa3; }
+[data-padrao='DI'] { --cor: #c3a6ff; }
+[data-padrao='STATE'] { --cor: #ffb454; }
+[data-padrao='STRATEGY'] { --cor: #6fcf7c; }
+[data-padrao='DECORATOR'] { --cor: #ff7ad9; }
+[data-padrao='FACTORY'] { --cor: #5fd7e8; }
+[data-padrao='OBSERVER'] { --cor: #8ab4ff; }
+[data-padrao='COMMAND'] { --cor: #f5e663; }
+[data-padrao='FACADE'] { --cor: #ff7a59; }
+
+#raio-x { height: 520px; overflow-y: auto; background: #141412; border-radius: 6px; padding: 8px; font: .76rem/1.45 Consolas, ui-monospace, monospace; }
+#raio-x h3 { margin: 0 0 4px; font-size: .78rem; color: var(--texto); }
+#raio-x section { border-bottom: 1px dashed #4b4640; padding: 6px 0; }
+#raio-x ol { margin: 0; padding: 0; list-style: none; }
+#raio-x li + li::before { content: '↳ '; color: var(--metal); }
+#raio-x b { color: var(--cor); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wall-E Tamagotchi · 9 Padrões de Projeto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+</head>
+<body>
+  <header>
+    <h1>WALL-E <span>Tamagotchi</span></h1>
+    <p>Unidade de limpeza · 9 padrões de projeto em ação</p>
+  </header>
+
+  <main>
+    <section class="painel robo-painel">
+      <div class="status">
+        <strong id="estado-nome"></strong>
+        <span>🧊 Cubos: <b id="cubos">0</b></span>
+      </div>
+
+      <div id="palco">
+        <p id="fala" aria-live="polite"></p>
+        <svg viewBox="0 0 400 360" role="img" aria-label="Robô compactador">
+          <ellipse cx="200" cy="332" rx="165" ry="14" fill="#000" opacity=".3" />
+
+          <!-- DECORATOR: placa solar extra -->
+          <g data-peca="placa-solar">
+            <path d="M268 190 L318 132" stroke="#8d949b" stroke-width="7" />
+            <g transform="rotate(24 330 118)">
+              <rect x="292" y="90" width="78" height="52" rx="4" fill="#1d4e7a" stroke="#c9d1d8" stroke-width="3" />
+              <path d="M318 90v52M344 90v52M292 116h78" stroke="#6fb4e8" stroke-width="2" />
+            </g>
+          </g>
+
+          <g id="cabeca">
+            <rect x="188" y="105" width="24" height="75" fill="#767d84" />
+            <rect x="180" y="132" width="40" height="10" rx="4" fill="#555b61" />
+            <rect x="170" y="88" width="60" height="22" rx="7" fill="#8d949b" />
+            <g class="olho esquerdo">
+              <path d="M82 70 Q86 38 130 40 L184 50 Q198 56 194 82 Q188 116 146 118 Q84 114 82 70Z" fill="#b9bfc4" stroke="#4a4f54" stroke-width="4" />
+              <circle cx="140" cy="79" r="30" fill="#1a1d20" />
+              <circle class="iris" cx="142" cy="80" r="17" />
+              <circle cx="149" cy="72" r="6" fill="#fff" opacity=".85" />
+              <rect class="palpebra" x="106" y="45" width="68" height="68" rx="30" fill="#9aa1a7" />
+            </g>
+            <g class="olho direito">
+              <path d="M318 70 Q314 38 270 40 L216 50 Q202 56 206 82 Q212 116 254 118 Q316 114 318 70Z" fill="#b9bfc4" stroke="#4a4f54" stroke-width="4" />
+              <circle cx="260" cy="79" r="30" fill="#1a1d20" />
+              <circle class="iris" cx="258" cy="80" r="17" />
+              <circle cx="265" cy="72" r="6" fill="#fff" opacity=".85" />
+              <rect class="palpebra" x="226" y="45" width="68" height="68" rx="30" fill="#9aa1a7" />
+            </g>
+          </g>
+
+          <g id="corpo">
+            <rect x="118" y="170" width="164" height="132" rx="10" fill="#e0a526" stroke="#7a4a1c" stroke-width="5" />
+            <rect x="132" y="184" width="136" height="42" rx="5" fill="#b9801d" />
+            <rect x="142" y="193" width="56" height="24" rx="3" fill="#22262a" />
+            <path d="M148 199h44M148 205h34M148 211h40" class="visor" stroke-width="2.5" />
+            <circle cx="222" cy="205" r="9" fill="#c0482b" />
+            <circle cx="248" cy="205" r="9" fill="#5a6066" />
+            <path d="M132 244h136M132 262h136M132 280h136" stroke="#a96f18" stroke-width="4" />
+            <path d="M120 285q26-14 38 14h-38zM282 178q-30 6-20 30h20z" fill="#8f4a22" opacity=".65" />
+            <text x="200" y="258" text-anchor="middle" font-size="20" font-weight="900" fill="#4b2e12">WALL·E</text>
+            <g fill="none" stroke="#6b7278" stroke-width="13" stroke-linecap="round">
+              <path d="M118 222 L88 252 L104 278" />
+              <path d="M282 222 L312 252 L296 278" />
+            </g>
+            <g fill="#e0a526" stroke="#7a4a1c" stroke-width="3">
+              <rect x="96" y="270" width="26" height="18" rx="4" />
+              <rect x="278" y="270" width="26" height="18" rx="4" />
+            </g>
+          </g>
+
+          <g id="esteiras-base">
+            <g class="esteira">
+              <path d="M52 326 L88 258 L128 258 L146 326Z" />
+              <circle cx="97" cy="274" r="9" /><circle cx="80" cy="310" r="11" /><circle cx="121" cy="310" r="11" />
+            </g>
+            <g class="esteira">
+              <path d="M348 326 L312 258 L272 258 L254 326Z" />
+              <circle cx="303" cy="274" r="9" /><circle cx="320" cy="310" r="11" /><circle cx="279" cy="310" r="11" />
+            </g>
+          </g>
+
+          <!-- DECORATOR: esteiras off-road (cravos) -->
+          <g data-peca="esteiras" fill="none" stroke="#c0482b" stroke-linejoin="round">
+            <path d="M52 326 L88 258 L128 258 L146 326Z" stroke-width="12" stroke-dasharray="9 8" />
+            <path d="M348 326 L312 258 L272 258 L254 326Z" stroke-width="12" stroke-dasharray="9 8" />
+          </g>
+
+          <!-- DECORATOR: Hal, a barata -->
+          <g data-peca="barata">
+            <g class="hal">
+              <path d="M346 308l-12-9M358 310v-13M370 308l11-9M346 322l-11 8M370 322l12 8" stroke="#2b1708" stroke-width="3" />
+              <ellipse cx="358" cy="316" rx="19" ry="12" fill="#7a3f17" />
+              <path d="M358 304v24" stroke="#4a240c" stroke-width="2" />
+              <circle cx="379" cy="314" r="7" fill="#4a240c" />
+              <path d="M382 309q10-14 14-8M378 308q0-16 8-17" stroke="#4a240c" stroke-width="2" fill="none" />
+            </g>
+          </g>
+
+          <g class="fumaca" fill="#cfcac2">
+            <circle cx="122" cy="176" r="12" /><circle cx="278" cy="170" r="15" /><circle cx="200" cy="162" r="10" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="medidores">
+        <label>🔋 Bateria <span class="trilho"><i id="bateria-barra" class="verde"></i></span><output id="bateria-valor"></output></label>
+        <label>🌡 Temperatura <span class="trilho"><i id="temperatura-barra" class="ferrugem"></i></span><output id="temperatura-valor"></output></label>
+        <label>🔧 Integridade <span class="trilho"><i id="integridade-barra" class="amarelo"></i></span><output id="integridade-valor"></output></label>
+      </div>
+    </section>
+
+    <section class="painel controles">
+      <h2>Ações</h2>
+      <div class="grade">
+        <button data-acao="compactar">🗜 Compactar lixo</button>
+        <button data-acao="recarregar">⚡ Recarregar</button>
+        <button data-acao="reparar">🛠 Reparar</button>
+      </div>
+
+      <h2>Estratégia de recarga</h2>
+      <div class="grade">
+        <button data-estrategia="solar">☀️ Solar<small>lenta e gratuita</small></button>
+        <button data-estrategia="turbo">🚀 Turbo<small>rápida, esquenta</small></button>
+        <button data-estrategia="economia">🍃 Economia<small>resfria, gasta menos</small></button>
+      </div>
+
+      <h2>Acessórios</h2>
+      <div class="grade">
+        <button data-acessorio="esteiras">🚜 Off-road<small>+1 cubo, menos desgaste</small></button>
+        <button data-acessorio="placa-solar">🔆 Placa extra<small>carga solar maior</small></button>
+        <button data-acessorio="barata">🪳 Hal<small>repara com o tempo</small></button>
+      </div>
+
+      <h2>Sistema</h2>
+      <div class="grade">
+        <button data-acao="desfazer">↩ Desfazer</button>
+        <button data-acao="reiniciar">♻ Reiniciar</button>
+        <button data-acao="relogio"></button>
+        <button data-acao="som">🔊 Som ligado</button>
+      </div>
+      <p class="historico">Histórico: <span id="historico"></span></p>
+    </section>
+
+    <aside class="painel xray">
+      <div class="status">
+        <h2>🩻 Raio-X dos Padrões</h2>
+        <button data-acao="limpar">Limpar</button>
+      </div>
+      <ul id="legenda">
+        <li data-padrao="SINGLETON">SINGLETON</li>
+        <li data-padrao="DI">DI</li>
+        <li data-padrao="STATE">STATE</li>
+        <li data-padrao="STRATEGY">STRATEGY</li>
+        <li data-padrao="DECORATOR">DECORATOR</li>
+        <li data-padrao="FACTORY">FACTORY</li>
+        <li data-padrao="OBSERVER">OBSERVER</li>
+        <li data-padrao="COMMAND">COMMAND</li>
+        <li data-padrao="FACADE">FACADE</li>
+      </ul>
+      <div id="raio-x"></div>
+    </aside>
+  </main>
+
+  <footer>Projeto acadêmico de fãs, sem vínculo com a Disney/Pixar.</footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
